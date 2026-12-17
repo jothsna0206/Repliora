@@ -1,0 +1,327 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+.stApp {
+    background: #f7f7fc;
+    font-family: 'Inter', sans-serif;
+    color: #29243a;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+h1, h2, h3, h4 {
+    color: #302052;
+    font-weight: 700;
+}
+
+[data-testid="stSidebar"] {
+    background: #ffffff;
+    border-right: 1px solid #e9e6f1;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    background: #ffffff;
+}
+
+/* Sidebar headings */
+[data-testid="stSidebar"] h1 {
+    color: #6842c2;
+    font-size: 25px;
+}
+
+[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
+    color: #777386;
+}
+
+/* Sidebar separators */
+[data-testid="stSidebar"] hr {
+    border-color: #e9e6f1;
+    margin: 18px 0;
+}
+
+/* Sidebar navigation buttons */
+[data-testid="stSidebar"] div.stButton > button {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: left;
+    padding: 9px 14px;
+    transition: background 0.2s ease;
+}
+
+/* Normal navigation */
+[data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
+    background: transparent;
+    color: #514d5e;
+    border: none;
+}
+
+[data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
+    background: #f0ebfa;
+    color: #6842c2;
+    border: none;
+}
+
+/* Active navigation */
+[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
+    background: #4938d0;
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 3px 8px rgba(73, 56, 208, 0.15);
+}
+
+[data-testid="stSidebar"] div.stButton > button[kind="primary"] p {
+    color: #ffffff;
+}
+
+.main-title {
+    color: #302052;
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: #817c90;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.metric-card {
+    background: #ffffff;
+    border: 1px solid #ece8f5;
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 125px;
+    box-shadow: 0 3px 12px rgba(39, 22, 75, 0.04);
+}
+
+.metric-label {
+    color: #77738b;
+    font-size: 13px;
+}
+
+.metric-value {
+    color: #302052;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 10px;
+}
+
+.metric-note {
+    color: #159b6a;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.section-heading {
+    color: #302052;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 25px 0 15px;
+}
+
+.stTextInput input,
+.stTextArea textarea {
+    background: #ffffff;
+    border: 1px solid #e6e3eb;
+    border-radius: 9px;
+    color: #29243a;
+}
+
+.stTextInput input:focus,
+.stTextArea textarea:focus {
+    border-color: #8054d6;
+    box-shadow: 0 0 0 1px #8054d6;
+}
+
+.stSelectbox div[data-baseweb="select"] {
+    background: #ffffff;
+    border-radius: 9px;
+}
+
+.stApp div.stButton > button,
+.stApp div.stFormSubmitButton > button {
+    min-height: 43px;
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.stApp div.stButton > button[kind="primary"],
+.stApp div.stFormSubmitButton > button[kind="primary"] {
+    background: #6842c2;
+    color: #ffffff;
+    border: none;
+}
+
+.stApp div.stButton > button[kind="primary"]:hover,
+.stApp div.stFormSubmitButton > button[kind="primary"]:hover {
+    background: #50309d;
+    color: #ffffff;
+}
+
+[data-testid="stForm"] {
+    background: #ffffff;
+    border: 1px solid #ece8f5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+[data-testid="stChatMessage"] {
+    border-radius: 12px;
+}
+
+[data-testid="stMetric"] {
+    background: #ffffff;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #ece8f5;
+}
+
+.st-key-auth-card {
+    background: #ffffff;
+    border: 1px solid #e9e6ee;
+    border-radius: 18px;
+    padding: 28px 30px;
+    box-shadow: 0 5px 25px rgba(30, 20, 50, 0.06);
+}
+
+.auth-logo {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 800;
+    color: #000000;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: #777386;
+    font-size: 14px;
+    margin-bottom: 24px;
+}
+
+.auth-heading {
+    color: #29243a;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.auth-description {
+    color: #85818e;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.auth-helper {
+    color: #85818e;
+    font-size: 12px;
+    margin-top: -10px;
+    margin-bottom: 12px;
+}
+
+.auth-footer {
+    text-align: center;
+    color: #777386;
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+.auth-footer a {
+    color: #2878cf;
+    text-decoration: none;
+}
+
+.auth-switch {
+    text-align: center;
+    color: #514d5e;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* Login and signup submit buttons */
+.st-key-auth-card div.stFormSubmitButton > button {
+    background: #171717;
+    color: #ffffff;
+    border: none;
+    min-height: 48px;
+    font-size: 16px;
+    border-radius: 8px;
+}
+
+.st-key-auth-card div.stFormSubmitButton > button:hover {
+    background: #333333;
+    color: #ffffff;
+}
+
+/* Switch Sign In / Sign Up buttons */
+.st-key-auth-card div.stButton > button {
+    background: transparent;
+    color: #29243a;
+    border: none;
+    min-height: 36px;
+}
+
+.st-key-auth-card div.stButton > button:hover {
+    color: #6842c2;
+    background: #f7f4fc;
+}
+
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 25px;
+    }
+
+    .metric-value {
+        font-size: 24px;
+    }
+
+    .st-key-auth-card {
+        padding: 18px;
+    }
+
+    .auth-logo {
+        font-size: 35px;
+    }
+}
+
+/* =================================
+   HAMBURGER MENU ICON
+================================= */
+
+/* Hide original Streamlit icons */
+[data-testid="stSidebarCollapseButton"] svg,
+[data-testid="stSidebarCollapsedControl"] svg,
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"] {
+    display: none !important;
+}
+
+/* Hide original button content */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapsedControl"] button {
+    font-size: 0 !important;
+}
+
+/* Show only hamburger icon */
+[data-testid="stSidebarCollapseButton"] button::after,
+[data-testid="stSidebarCollapsedControl"] button::after {
+    content: "☰";
+    font-family: Arial, sans-serif;
+    font-size: 24px !important;
+    color: #29243a;
+    display: inline-block;
+    line-height: 1;
+}
+
+/* Hover effect */
+[data-testid="stSidebarCollapseButton"] button:hover::after,
+[data-testid="stSidebarCollapsedControl"] button:hover::after {
+    color: #6842c2;
+}
