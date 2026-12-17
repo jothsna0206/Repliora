@@ -1,2 +1,4 @@
 groq
 python-dotenv
+hindsight-client
+hindsight-api
