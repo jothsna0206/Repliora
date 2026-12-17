@@ -1,4 +1,4 @@
-
+print("Testing Groq connection...")
 from ai.groq_client import get_groq_client, MODEL_NAME
 
 client = get_groq_client()
