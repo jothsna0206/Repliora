@@ -2,8 +2,8 @@
 from database.db import get_connection
 
 
-# 1. Register a new customer
-def register_customer(name, email):
+# 1. Register a new customer with password credentials
+def register_customer(name, email, password_salt, password_hash):
 
     name = name.strip()
     email = email.strip().lower()
@@ -11,22 +11,25 @@ def register_customer(name, email):
     if not name or not email:
         raise ValueError("Name and email are required")
 
+    if not password_salt or not password_hash:
+        raise ValueError("Password credentials are required")
+
     with get_connection() as conn:
 
-        # Check whether customer already exists
         existing_customer = conn.execute(
             "SELECT customer_id FROM customers WHERE email = ?",
             (email,)
         ).fetchone()
 
         if existing_customer:
-            return existing_customer["customer_id"]
+            raise ValueError("This email is already registered")
 
-        # Insert new customer
         cursor = conn.execute("""
-            INSERT INTO customers (name, email)
-            VALUES (?, ?)
-        """, (name, email))
+            INSERT INTO customers (
+                name, email, password_salt, password_hash
+            )
+            VALUES (?, ?, ?, ?)
+        """, (name, email, password_salt, password_hash))
 
         return cursor.lastrowid
 
@@ -42,10 +45,7 @@ def get_customer(customer_id):
             WHERE customer_id = ?
         """, (customer_id,)).fetchone()
 
-        if customer:
-            return dict(customer)
-
-        return None
+        return dict(customer) if customer else None
 
 
 # 3. Get customer using email
@@ -59,10 +59,7 @@ def get_customer_by_email(email):
             WHERE email = ?
         """, (email.strip().lower(),)).fetchone()
 
-        if customer:
-            return dict(customer)
-
-        return None
+        return dict(customer) if customer else None
 
 
 # 4. Get all registered customers
@@ -71,26 +68,9 @@ def get_all_customers():
     with get_connection() as conn:
 
         customers = conn.execute("""
-            SELECT *
+            SELECT customer_id, name, email, created_at
             FROM customers
             ORDER BY customer_id DESC
         """).fetchall()
 
         return [dict(customer) for customer in customers]
-
-
-if __name__ == "__main__":
-
-    customer_id = register_customer(
-        "Rahul Sharma",
-        "rahul@gmail.com"
-    )
-
-    print("Customer registered successfully!")
-    print("Customer ID:", customer_id)
-
-    print("Customer Details:")
-    print(get_customer(customer_id))
-
-    print("All Customers:")
-    print(get_all_customers())

@@ -2,48 +2,52 @@
 import streamlit as st
 import pandas as pd
 
+from database.ticket_service import (
+    get_customer_history,
+    update_ticket_status,
+    update_ticket_resolution
+)
+
 
 def show_ticket_history():
 
     st.title("🎫 Ticket History")
     st.caption("Track and manage your previous support requests.")
 
-    # Sample tickets for preview
-    if "tickets" not in st.session_state:
-        st.session_state.tickets = [
-            {
-                "Ticket ID": "TK1001",
-                "Customer": "Rahul",
-                "Email": "rahul@gmail.com",
-                "Issue": "Unable to login",
-                "Category": "Technical",
-                "Priority": "High",
-                "Description": "Unable to access my account.",
-                "Status": "Open"
-            },
-            {
-                "Ticket ID": "TK1002",
-                "Customer": "Priya",
-                "Email": "priya@gmail.com",
-                "Issue": "Payment failed",
-                "Category": "Billing",
-                "Priority": "Medium",
-                "Description": "Payment was deducted but order was not confirmed.",
-                "Status": "Resolved"
-            },
-            {
-                "Ticket ID": "TK1003",
-                "Customer": "Arun",
-                "Email": "arun@gmail.com",
-                "Issue": "OTP not received",
-                "Category": "Account",
-                "Priority": "Urgent",
-                "Description": "I am not receiving the login OTP.",
-                "Status": "Pending"
-            }
-        ]
+    # Get logged-in customer
+    customer = st.session_state.get("user", {})
+    customer_id = customer.get("customer_id")
 
-    tickets = st.session_state.tickets
+    if not customer_id:
+        st.error("Please sign in to view your ticket history.")
+        return
+
+    # Fetch tickets from SQLite database
+    try:
+        db_tickets = get_customer_history(customer_id)
+
+    except Exception as error:
+        st.error(f"Unable to load ticket history: {error}")
+        return
+
+    # Convert database records into frontend format
+    tickets = []
+
+    for ticket in db_tickets:
+        tickets.append({
+            "Database ID": ticket["ticket_id"],
+            "Ticket ID": f"TK{ticket['ticket_id']}",
+            "Customer": customer.get("name", ""),
+            "Email": customer.get("email", ""),
+            "Issue": ticket["issue"],
+            "Category": ticket["category"],
+            "Priority": ticket.get("priority") or "Medium",
+            "Description": ticket.get("description") or "",
+            "Status": ticket.get("status") or "Open",
+            "AI Response": ticket.get("ai_response") or "Not answered yet",
+            "Resolution": ticket.get("resolution") or "",
+            "Created At": ticket.get("created_at", "")
+        })
 
     # Statistics
     total = len(tickets)
@@ -92,6 +96,7 @@ def show_ticket_history():
             if t["Status"] == status_filter
         ]
 
+    # Display ticket table
     if filtered_tickets:
 
         df = pd.DataFrame([
@@ -114,15 +119,65 @@ def show_ticket_history():
         st.markdown("### Ticket Details")
 
         for ticket in filtered_tickets:
+
             with st.expander(
                 f'{ticket["Ticket ID"]} - {ticket["Issue"]}'
             ):
+
                 st.write("**Customer:**", ticket["Customer"])
                 st.write("**Email:**", ticket["Email"])
                 st.write("**Category:**", ticket["Category"])
                 st.write("**Priority:**", ticket["Priority"])
-                st.write("**Status:**", ticket["Status"])
                 st.write("**Description:**", ticket["Description"])
+                st.write("**Created At:**", ticket["Created At"])
+
+                st.markdown("#### AI Response")
+                st.info(ticket["AI Response"])
+
+                st.markdown("#### Update Ticket")
+
+                with st.form(f"update_ticket_{ticket['Database ID']}"):
+
+                    new_status = st.selectbox(
+                        "Ticket Status",
+                        ["Open", "Pending", "Resolved"],
+                        index=["Open", "Pending", "Resolved"].index(
+                            ticket["Status"]
+                        )
+                    )
+
+                    new_resolution = st.text_area(
+                        "Resolution Details",
+                        value=ticket["Resolution"],
+                        placeholder="Enter how the issue was resolved..."
+                    )
+
+                    update_button = st.form_submit_button(
+                        "Save Changes",
+                        use_container_width=True
+                    )
+
+                    if update_button:
+
+                        try:
+                            status_updated = update_ticket_status(
+                                ticket["Database ID"],
+                                new_status
+                            )
+
+                            resolution_updated = update_ticket_resolution(
+                                ticket["Database ID"],
+                                new_resolution.strip()
+                            )
+
+                            if status_updated and resolution_updated:
+                                st.success("Ticket updated successfully!")
+                                st.rerun()
+                            else:
+                                st.error("Unable to update ticket.")
+
+                        except Exception as error:
+                            st.error(f"Update failed: {error}")
 
     else:
         st.info("No tickets found.")

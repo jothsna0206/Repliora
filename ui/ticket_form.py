@@ -1,5 +1,8 @@
 
 import streamlit as st
+import inspect
+
+import database.ticket_service as ticket_service
 
 
 def show_ticket_form():
@@ -7,13 +10,31 @@ def show_ticket_form():
     st.title("🎫 Submit a Support Ticket")
     st.caption("Tell us about your problem. Our support team will help you.")
 
+    customer = st.session_state.get("user", {})
+    customer_id = customer.get("customer_id")
+
+    if not customer_id:
+        st.error("Please sign in before submitting a ticket.")
+        return
+
     with st.form("ticket_form"):
 
         st.subheader("Ticket Information")
 
-        name = st.text_input("Customer Name", placeholder="Enter your name")
+        name = customer.get("name", "")
+        email = customer.get("email", "")
 
-        email = st.text_input("Email Address", placeholder="Enter your email")
+        st.text_input(
+            "Customer Name",
+            value=name,
+            disabled=True
+        )
+
+        st.text_input(
+            "Email Address",
+            value=email,
+            disabled=True
+        )
 
         issue = st.text_input(
             "Issue Title",
@@ -22,13 +43,7 @@ def show_ticket_form():
 
         category = st.selectbox(
             "Issue Category",
-            [
-                "Technical",
-                "Account",
-                "Billing",
-                "Payment",
-                "Other"
-            ]
+            ["Technical", "Account", "Billing", "Payment", "Other"]
         )
 
         priority = st.selectbox(
@@ -47,33 +62,45 @@ def show_ticket_form():
             use_container_width=True
         )
 
-        if submitted:
+    if submitted:
 
-            if not name or not email or not issue or not description:
-                st.error("Please fill in all the required fields.")
+        if not issue.strip() or not description.strip():
+            st.error("Please fill in all the required fields.")
 
-            elif "@" not in email or "." not in email:
-                st.error("Please enter a valid email address.")
+        else:
+            try:
+                # Temporary debugging information
+                function = ticket_service.create_ticket
 
-            else:
-                if "tickets" not in st.session_state:
-                    st.session_state.tickets = []
-
-                ticket_id = f"TK{1001 + len(st.session_state.tickets)}"
-
-                st.session_state.tickets.append({
-                    "Ticket ID": ticket_id,
-                    "Customer": name,
-                    "Email": email,
-                    "Issue": issue,
-                    "Category": category,
-                    "Priority": priority,
-                    "Description": description,
-                    "Status": "Open"
-                })
-
-                st.success(
-                    f"Ticket submitted successfully! Your Ticket ID is {ticket_id}"
+                st.write(
+                    "DEBUG - Function signature:",
+                    inspect.signature(function)
                 )
 
-                st.info("Our support assistant will help you shortly.")
+                st.write(
+                    "DEBUG - Function location:",
+                    inspect.getfile(function)
+                )
+
+                ticket_id = function(
+                    customer_id,
+                    issue,
+                    category,
+                    description,
+                    priority
+                )
+
+                st.success(
+                    f"Ticket submitted successfully! "
+                    f"Your Ticket ID is TK{ticket_id}"
+                )
+
+                st.info(
+                    "Our support team will review your ticket shortly."
+                )
+
+            except ValueError as error:
+                st.error(str(error))
+
+            except Exception as error:
+                st.error(f"Unable to submit ticket: {error}")
