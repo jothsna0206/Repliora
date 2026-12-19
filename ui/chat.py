@@ -1,55 +1,137 @@
 
 import streamlit as st
+import logging
+
+from support_service import handle_customer_issue
+
+logger = logging.getLogger(__name__)
 
 
 def show_chat():
 
-    st.title("💬 AI Support Assistant")
-    st.caption("Get instant help from your support assistant.")
-
     customer = st.session_state.get("user", {})
+    customer_id = customer.get("customer_id")
     customer_name = customer.get("name", "Customer")
 
-    if "messages" not in st.session_state:
-        st.session_state.messages = [
+    if not customer_id:
+        st.warning("Please sign in to use AI support.")
+        return
+
+    # Separate conversation history for each customer
+    messages_key = f"chat_messages_{customer_id}"
+
+    if messages_key not in st.session_state:
+        st.session_state[messages_key] = [
             {
                 "role": "assistant",
                 "content": (
-                    f"Hello {customer_name}! 👋 "
-                    "Welcome to Repliora. "
-                    "Please describe your issue. "
-                    "Our AI integration will be available soon."
+                    f"Hello {customer_name}! Welcome to REPLIORA. "
+                    "How can I help you today?"
                 )
             }
         ]
 
-    # Display chat history
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+    messages = st.session_state[messages_key]
 
-    # Customer input
-    prompt = st.chat_input("Describe your issue here...")
+    # Page heading
+    st.markdown(
+        """
+        <div class="chat-page-header">
+            <div>
+                <div class="chat-eyebrow">CUSTOMER SUPPORT</div>
+                <h1>AI Support Assistant</h1>
+                <p>
+                    Get personalized assistance powered by AI
+                    and your previous support interactions.
+                </p>
+            </div>
+            <div class="chat-status">
+                <span class="status-dot"></span>
+                AI Assistant
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
 
-    if prompt:
+    # Conversation heading
+    col1, col2 = st.columns([4, 1])
 
-        st.session_state.messages.append(
-            {"role": "user", "content": prompt}
-        )
+    with col1:
+        st.markdown("### Conversation")
+        st.caption("Your support history stays available during this session.")
 
-        with st.chat_message("user"):
+    with col2:
+        if st.button(
+            "Clear chat",
+            key="clear_chat",
+            width="stretch"
+        ):
+            st.session_state[messages_key] = [
+                {
+                    "role": "assistant",
+                    "content": (
+                        f"Hello {customer_name}! Welcome back to REPLIORA. "
+                        "How can I help you today?"
+                    )
+                }
+            ]
+            st.rerun()
+
+    for message in messages:
+        with st.chat_message(
+                message["role"],
+                avatar="👤" if message["role"] == "user" else "🤖"
+        ):
+                st.markdown(message["content"])
+    # Chat input
+    prompt = st.chat_input(
+        "Describe your problem or ask a question..."
+    )
+
+    if prompt and prompt.strip():
+
+        prompt = prompt.strip()
+
+        # Save and display customer message
+        messages.append({
+            "role": "user",
+            "content": prompt
+        })
+
+        with st.chat_message("user", avatar="👤"):
             st.markdown(prompt)
 
-        # Temporary response until Person 4 integration
-        answer = (
-            "Thank you for explaining your issue! "
-            "Your message has been received. "
-            "Our AI support integration will be connected soon."
-        )
+        # Generate AI response
+        with st.chat_message("assistant", avatar="🤖"):
 
-        with st.chat_message("assistant"):
+            with st.spinner(
+                "Remembering your history and preparing a response..."
+            ):
+
+                try:
+                    answer = handle_customer_issue(
+                        customer_id=str(customer_id),
+                        customer_name=customer_name,
+                        issue=prompt
+                    )
+
+                except Exception:
+                    logger.exception(
+                        "AI support request failed"
+                    )
+
+                    answer = (
+                        "I'm sorry, our support service is temporarily "
+                        "unavailable. Please try again."
+                    )
+
             st.markdown(answer)
 
-        st.session_state.messages.append(
-            {"role": "assistant", "content": answer}
-        )
+        # Save AI response
+        messages.append({
+            "role": "assistant",
+            "content": answer
+        })
+
+        st.rerun()

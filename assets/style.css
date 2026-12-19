@@ -1,327 +1,916 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+/* REPLIORA - CLEAN LIGHT THEME */
 
-.stApp {
-    background: #f7f7fc;
-    font-family: 'Inter', sans-serif;
-    color: #29243a;
+:root {
+    color-scheme: light;
 }
 
-[data-testid="stHeader"] {
-    background: transparent;
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"],
+[data-testid="stMainBlockContainer"] {
+    background: #f7f6fc !important;
+    color: #302b40 !important;
 }
 
-h1, h2, h3, h4 {
-    color: #302052;
-    font-weight: 700;
+/* Streamlit toolbar */
+header[data-testid="stHeader"] {
+    background: #f7f6fc !important;
 }
 
+[data-testid="stToolbar"] {
+    background: transparent !important;
+}
+
+/* Main content */
+[data-testid="stMainBlockContainer"] {
+    max-width: 1250px;
+    padding: 2rem 2.5rem 5rem;
+}
+
+/* Sidebar */
 [data-testid="stSidebar"] {
-    background: #ffffff;
-    border-right: 1px solid #e9e6f1;
+    background: #ffffff !important;
+    border-right: 1px solid #eae6f2;
 }
 
-[data-testid="stSidebar"] > div:first-child {
-    background: #ffffff;
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #514b61 !important;
 }
 
-/* Sidebar headings */
-[data-testid="stSidebar"] h1 {
-    color: #6842c2;
-    font-size: 25px;
+/* Sidebar buttons */
+[data-testid="stSidebar"] .stButton button {
+    background: transparent !important;
+    color: #514b61 !important;
+    border: none !important;
+    border-radius: 10px !important;
 }
 
-[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-    color: #777386;
+[data-testid="stSidebar"] .stButton button:hover {
+    background: #f0ebfc !important;
+    color: #7047d7 !important;
 }
 
-/* Sidebar separators */
-[data-testid="stSidebar"] hr {
-    border-color: #e9e6f1;
-    margin: 18px 0;
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: #7047d7 !important;
+    color: white !important;
 }
 
-/* Sidebar navigation buttons */
-[data-testid="stSidebar"] div.stButton > button {
-    width: 100%;
-    min-height: 44px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: left;
-    padding: 9px 14px;
-    transition: background 0.2s ease;
+/* Headings */
+h1, h2, h3, h4 {
+    color: #302747 !important;
 }
 
-/* Normal navigation */
-[data-testid="stSidebar"] div.stButton > button[kind="secondary"] {
-    background: transparent;
-    color: #514d5e;
-    border: none;
+/* Text */
+p, li, label {
+    color: #514b61;
 }
 
-[data-testid="stSidebar"] div.stButton > button[kind="secondary"]:hover {
-    background: #f0ebfa;
-    color: #6842c2;
-    border: none;
-}
-
-/* Active navigation */
-[data-testid="stSidebar"] div.stButton > button[kind="primary"] {
-    background: #4938d0;
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 3px 8px rgba(73, 56, 208, 0.15);
-}
-
-[data-testid="stSidebar"] div.stButton > button[kind="primary"] p {
-    color: #ffffff;
-}
-
-.main-title {
-    color: #302052;
-    font-size: 32px;
-    font-weight: 800;
-    margin-bottom: 5px;
-}
-
-.subtitle {
-    color: #817c90;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-.metric-card {
-    background: #ffffff;
-    border: 1px solid #ece8f5;
-    border-radius: 14px;
-    padding: 20px;
-    min-height: 125px;
-    box-shadow: 0 3px 12px rgba(39, 22, 75, 0.04);
-}
-
-.metric-label {
-    color: #77738b;
-    font-size: 13px;
-}
-
-.metric-value {
-    color: #302052;
-    font-size: 30px;
-    font-weight: 800;
-    margin-top: 10px;
-}
-
-.metric-note {
-    color: #159b6a;
-    font-size: 12px;
-    margin-top: 5px;
-}
-
-.section-heading {
-    color: #302052;
-    font-size: 21px;
-    font-weight: 700;
-    margin: 25px 0 15px;
-}
-
-.stTextInput input,
-.stTextArea textarea {
-    background: #ffffff;
-    border: 1px solid #e6e3eb;
-    border-radius: 9px;
-    color: #29243a;
-}
-
-.stTextInput input:focus,
-.stTextArea textarea:focus {
-    border-color: #8054d6;
-    box-shadow: 0 0 0 1px #8054d6;
-}
-
-.stSelectbox div[data-baseweb="select"] {
-    background: #ffffff;
-    border-radius: 9px;
-}
-
-.stApp div.stButton > button,
-.stApp div.stFormSubmitButton > button {
-    min-height: 43px;
-    border-radius: 9px;
-    font-weight: 600;
-}
-
-.stApp div.stButton > button[kind="primary"],
-.stApp div.stFormSubmitButton > button[kind="primary"] {
-    background: #6842c2;
-    color: #ffffff;
-    border: none;
-}
-
-.stApp div.stButton > button[kind="primary"]:hover,
-.stApp div.stFormSubmitButton > button[kind="primary"]:hover {
-    background: #50309d;
-    color: #ffffff;
-}
-
-[data-testid="stForm"] {
-    background: #ffffff;
-    border: 1px solid #ece8f5;
-    border-radius: 12px;
-    padding: 20px;
-}
-
+/* Chat messages */
 [data-testid="stChatMessage"] {
-    border-radius: 12px;
+    background: #ffffff !important;
+    border: 1px solid #eae6f2 !important;
+    border-radius: 15px !important;
+    padding: 1rem 1.2rem !important;
+    margin-bottom: 14px !important;
 }
 
-[data-testid="stMetric"] {
-    background: #ffffff;
-    padding: 15px;
-    border-radius: 12px;
-    border: 1px solid #ece8f5;
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] strong {
+    color: #302b40 !important;
+    opacity: 1 !important;
+    line-height: 1.7 !important;
 }
 
+/* Chat input - all nested layers */
+[data-testid="stChatInput"],
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] > div > div {
+    background: #ffffff !important;
+    border: 1px solid #ded7ec !important;
+    border-radius: 14px !important;
+    box-shadow: 0 3px 12px rgba(50, 35, 90, 0.06) !important;
+}
+
+[data-testid="stChatInput"] textarea {
+    background: #ffffff !important;
+    color: #302b40 !important;
+    -webkit-text-fill-color: #302b40 !important;
+    caret-color: #7047d7 !important;
+}
+
+[data-testid="stChatInput"] textarea::placeholder {
+    color: #918a9e !important;
+    -webkit-text-fill-color: #918a9e !important;
+}
+
+/* Chat send button */
+[data-testid="stChatInput"] button {
+    background: #7047d7 !important;
+    color: white !important;
+    border-radius: 10px !important;
+}
+
+/* Fixed bottom chat area */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div {
+    background: #f7f6fc !important;
+}
+
+/* Text fields */
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    background: white !important;
+    color: #302b40 !important;
+    -webkit-text-fill-color: #302b40 !important;
+    border: 1px solid #ded7ec !important;
+    border-radius: 10px !important;
+}
+
+/* General buttons */
+.stButton button,
+.stFormSubmitButton button {
+    border-radius: 10px !important;
+}
+
+/* Metrics and cards */
+[data-testid="stMetric"],
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: white !important;
+    border-color: #eae6f2 !important;
+    border-radius: 14px !important;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    [data-testid="stMainBlockContainer"] {
+        padding: 1rem !important;
+    }
+}
+
+/* ===== REPLIORA LOGIN FINAL FIX ===== */
+
+/* Login page background */
+[data-testid="stAppViewContainer"] {
+    background: #F5F2FC !important;
+}
+
+/* Centered login card */
 .st-key-auth-card {
-    background: #ffffff;
-    border: 1px solid #e9e6ee;
-    border-radius: 18px;
-    padding: 28px 30px;
-    box-shadow: 0 5px 25px rgba(30, 20, 50, 0.06);
+    background: #FFFFFF !important;
+    border: 1px solid #E9E2F5 !important;
+    border-radius: 22px !important;
+    padding: 32px !important;
+    margin: 35px auto !important;
+    max-width: 520px !important;
+    box-shadow: 0 12px 40px rgba(70, 45, 120, 0.10) !important;
+}
+
+/* Logo */
+.auth-brand {
+    text-align: center !important;
+    padding: 10px 0 24px !important;
 }
 
 .auth-logo {
-    text-align: center;
-    font-size: 38px;
-    font-weight: 800;
-    color: #000000;
-    margin-bottom: 8px;
-    letter-spacing: -1px;
+    width: 58px !important;
+    height: 58px !important;
+    margin: 0 auto 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    border-radius: 16px !important;
+    font-size: 32px !important;
+    font-weight: 800 !important;
 }
 
-.auth-subtitle {
-    text-align: center;
-    color: #777386;
-    font-size: 14px;
-    margin-bottom: 24px;
+.auth-brand-name {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    color: #38275D !important;
+    letter-spacing: 2px !important;
 }
 
+.auth-tagline {
+    font-size: 9px !important;
+    color: #9288A5 !important;
+    letter-spacing: 1.3px !important;
+    margin-top: 6px !important;
+}
+
+/* Login headings */
 .auth-heading {
-    color: #29243a;
-    font-size: 25px;
-    font-weight: 700;
-    margin-bottom: 5px;
+    color: #302747 !important;
+    font-size: 25px !important;
+    font-weight: 750 !important;
 }
 
 .auth-description {
-    color: #85818e;
-    font-size: 13px;
-    margin-bottom: 20px;
+    color: #817B91 !important;
+    font-size: 13px !important;
 }
 
-.auth-helper {
-    color: #85818e;
-    font-size: 12px;
-    margin-top: -10px;
-    margin-bottom: 12px;
+/* Form submit button */
+[data-testid="stFormSubmitButton"] button,
+[data-testid="stForm"] button[kind="primary"] {
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    min-height: 46px !important;
+    font-weight: 650 !important;
+    opacity: 1 !important;
 }
 
-.auth-footer {
-    text-align: center;
-    color: #777386;
-    font-size: 13px;
-    margin-top: 22px;
+[data-testid="stFormSubmitButton"] button:hover {
+    background: #5934BD !important;
+    color: #FFFFFF !important;
 }
 
-.auth-footer a {
-    color: #2878cf;
-    text-decoration: none;
+/* Input fields */
+[data-testid="stTextInput"] input {
+    background: #FFFFFF !important;
+    color: #302B40 !important;
+    border: 1px solid #DED7EC !important;
+    border-radius: 10px !important;
+    min-height: 44px !important;
 }
 
-.auth-switch {
-    text-align: center;
-    color: #514d5e;
-    font-size: 14px;
-    margin-top: 20px;
+/* Remove unwanted dark styling */
+[data-testid="stForm"] {
+    background: #FFFFFF !important;
+    border: none !important;
 }
 
-/* Login and signup submit buttons */
-.st-key-auth-card div.stFormSubmitButton > button {
-    background: #171717;
-    color: #ffffff;
-    border: none;
-    min-height: 48px;
-    font-size: 16px;
-    border-radius: 8px;
+/* Footer */
+.auth-footer,
+.auth-bottom {
+    text-align: center !important;
+    color: #928CA0 !important;
+    font-size: 11px !important;
 }
 
-.st-key-auth-card div.stFormSubmitButton > button:hover {
-    background: #333333;
-    color: #ffffff;
+/* =========================================
+   REPLIORA - CONTRAST & UI IMPROVEMENTS
+   ========================================= */
+
+/* Main page headings */
+.stApp h1 {
+    color: #211936 !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.7px;
 }
 
-/* Switch Sign In / Sign Up buttons */
-.st-key-auth-card div.stButton > button {
-    background: transparent;
-    color: #29243a;
-    border: none;
-    min-height: 36px;
+.stApp h2 {
+    color: #29203F !important;
+    font-weight: 750 !important;
 }
 
-.st-key-auth-card div.stButton > button:hover {
-    color: #6842c2;
-    background: #f7f4fc;
+.stApp h3,
+.stApp h4 {
+    color: #35294F !important;
+    font-weight: 700 !important;
 }
 
+/* Main page descriptions */
+.stApp [data-testid="stMain"] p {
+    color: #514B60 !important;
+}
+
+/* Sidebar background and text */
+[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: #251B3B !important;
+}
+
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span {
+    color: #514A60 !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar section headings */
+.sidebar-section {
+    color: #51416F !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.3px !important;
+}
+
+/* Sidebar navigation */
+[data-testid="stSidebar"] .stButton button {
+    color: #40364F !important;
+    font-weight: 600 !important;
+    min-height: 44px !important;
+    border-radius: 11px !important;
+}
+
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+
+[data-testid="stSidebar"] .stButton button[kind="primary"] p,
+[data-testid="stSidebar"] .stButton button[kind="primary"] span {
+    color: #FFFFFF !important;
+}
+
+/* Primary buttons */
+.stButton button[kind="primary"],
+.stFormSubmitButton button {
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #7047D7 !important;
+    font-weight: 650 !important;
+    border-radius: 11px !important;
+}
+
+.stButton button[kind="primary"]:hover,
+.stFormSubmitButton button:hover {
+    background: #5833B7 !important;
+    color: #FFFFFF !important;
+}
+
+/* Form and search cards */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E6E0F0 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(45, 30, 75, 0.04);
+}
+
+/* Input labels */
+[data-testid="stTextInput"] label,
+[data-testid="stTextArea"] label,
+[data-testid="stSelectbox"] label {
+    color: #352B49 !important;
+    font-weight: 650 !important;
+}
+
+/* Input fields */
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+    background: #FFFFFF !important;
+    color: #29213B !important;
+    border: 1px solid #DCD5E9 !important;
+}
+
+/* Metrics */
+[data-testid="stMetric"] {
+    background: #FFFFFF !important;
+    border: 1px solid #E6E0F0 !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #625A70 !important;
+}
+
+[data-testid="stMetricValue"] {
+    color: #281B43 !important;
+    font-weight: 750 !important;
+}
+
+/* Dividers */
+[data-testid="stSidebar"] hr {
+    border-color: #E8E2F0 !important;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    border-radius: 12px !important;
+}
+
+/* =====================================
+   REPLIORA - DARKER TEXT & CONTRAST FIX
+   ===================================== */
+
+/* Brand name */
+.repliora-name {
+    color: #211536 !important;
+    font-size: 23px !important;
+    font-weight: 850 !important;
+    letter-spacing: 1.5px !important;
+    opacity: 1 !important;
+}
+
+/* Brand subtitle */
+.repliora-subtitle {
+    color: #51445F !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    opacity: 1 !important;
+}
+
+/* Brand symbol */
+.repliora-symbol {
+    background: #6136C5 !important;
+    color: #FFFFFF !important;
+    font-weight: 800 !important;
+}
+
+/* Sidebar background */
+[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+}
+
+/* All sidebar text */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #30243F !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar section headings */
+.sidebar-section {
+    color: #49345F !important;
+    font-size: 12px !important;
+    font-weight: 850 !important;
+    letter-spacing: 1.4px !important;
+    opacity: 1 !important;
+}
+
+/* Inactive navigation */
+[data-testid="stSidebar"] .stButton button[kind="secondary"] {
+    background: transparent !important;
+    color: #30243F !important;
+    border: 1px solid transparent !important;
+    font-weight: 650 !important;
+}
+
+/* Active navigation */
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: #633BC5 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #633BC5 !important;
+    font-weight: 750 !important;
+}
+
+/* Make active button text white */
+[data-testid="stSidebar"] .stButton button[kind="primary"] p,
+[data-testid="stSidebar"] .stButton button[kind="primary"] span {
+    color: #FFFFFF !important;
+    opacity: 1 !important;
+}
+
+/* Customer profile */
+.sidebar-profile {
+    background: #F0EBFA !important;
+    border: 1px solid #DDD2F0 !important;
+}
+
+.sidebar-profile strong {
+    color: #241637 !important;
+    font-weight: 750 !important;
+}
+
+.sidebar-profile p {
+    color: #51445F !important;
+    opacity: 1 !important;
+}
+
+/* Sidebar dividers */
+[data-testid="stSidebar"] hr {
+    border-color: #D8D0E5 !important;
+    opacity: 1 !important;
+}
+
+/* Main page headings */
+[data-testid="stMain"] h1,
+[data-testid="stMain"] h2,
+[data-testid="stMain"] h3 {
+    color: #211536 !important;
+    font-weight: 800 !important;
+}
+
+/* Main page descriptions */
+[data-testid="stMain"] p {
+    color: #40364F !important;
+}
+
+/* General input labels */
+[data-testid="stMain"] label {
+    color: #30243F !important;
+    font-weight: 650 !important;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    color: #28163F !important;
+    font-weight: 800 !important;
+}
+
+/* FIX REPLIORA LOGO STRETCHING */
+
+.repliora-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    width: 100% !important;
+    padding: 18px 4px 22px !important;
+    box-sizing: border-box !important;
+}
+
+.repliora-symbol {
+    display: flex !important;
+    flex: 0 0 48px !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 48px !important;
+    min-height: 48px !important;
+    max-height: 48px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #8157E8, #512DB5) !important;
+    color: #FFFFFF !important;
+    border-radius: 14px !important;
+    font-size: 25px !important;
+    line-height: 1 !important;
+}
+
+.repliora-brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    gap: 4px !important;
+}
+
+.repliora-name {
+    color: #211536 !important;
+    font-size: 21px !important;
+    font-weight: 850 !important;
+}
+
+.repliora-subtitle {
+    color: #51445F !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+}
+
+/* ==========================================
+   REPLIORA - PREMIUM SIDEBAR
+   ========================================== */
+
+/* Sidebar */
+[data-testid="stSidebar"] {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E8E1F2 !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding: 1.2rem 1rem !important;
+}
+
+/* Brand */
+.repliora-brand {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 12px 4px 20px !important;
+}
+
+.repliora-symbol {
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    flex: 0 0 46px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: linear-gradient(135deg, #8056E8, #542DB8) !important;
+    color: #FFFFFF !important;
+    border-radius: 14px !important;
+    font-size: 25px !important;
+    box-shadow: 0 5px 12px rgba(91, 55, 180, .18);
+}
+
+.repliora-brand-text {
+    min-width: 0 !important;
+}
+
+.repliora-name {
+    color: #24163C !important;
+    font-size: 21px !important;
+    font-weight: 850 !important;
+    letter-spacing: 1.3px !important;
+}
+
+.repliora-subtitle {
+    color: #625873 !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    margin-top: 4px !important;
+}
+
+/* Section headings */
+.sidebar-section {
+    color: #68547F !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1.5px !important;
+    margin: 17px 0 9px !important;
+}
+
+/* Navigation buttons */
+[data-testid="stSidebar"] .stButton button {
+    min-height: 43px !important;
+    border-radius: 10px !important;
+    text-align: left !important;
+    padding-left: 14px !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    transition: background .2s ease, color .2s ease !important;
+}
+
+/* Inactive navigation */
+[data-testid="stSidebar"] .stButton button[kind="secondary"] {
+    background: transparent !important;
+    color: #443A54 !important;
+    border: 1px solid transparent !important;
+}
+
+[data-testid="stSidebar"] .stButton button[kind="secondary"]:hover {
+    background: #F2EDFC !important;
+    color: #6036BE !important;
+    border-color: #E9E0FA !important;
+}
+
+/* Active navigation */
+[data-testid="stSidebar"] .stButton button[kind="primary"] {
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #7047D7 !important;
+    box-shadow: 0 4px 10px rgba(112, 71, 215, .18) !important;
+}
+
+[data-testid="stSidebar"] .stButton button[kind="primary"] p,
+[data-testid="stSidebar"] .stButton button[kind="primary"] span {
+    color: #FFFFFF !important;
+}
+
+/* Navigation spacing */
+.sidebar-gap {
+    height: 18px;
+}
+
+/* Profile spacing */
+.sidebar-profile-spacer {
+    height: 35px;
+}
+
+/* Customer profile card */
+.profile-card {
+    background: #F7F4FD !important;
+    border: 1px solid #E6DDF5 !important;
+    border-radius: 14px !important;
+    padding: 15px !important;
+    margin: 5px 0 12px !important;
+}
+
+.profile-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 11px !important;
+}
+
+.profile-avatar {
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    background: #E8DEFA !important;
+    border: 1px solid #D8C9F1 !important;
+    border-radius: 50% !important;
+    font-size: 20px !important;
+}
+
+.profile-info {
+    min-width: 0 !important;
+}
+
+.profile-name {
+    color: #291A42 !important;
+    font-size: 14px !important;
+    font-weight: 750 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.profile-role {
+    color: #75678A !important;
+    font-size: 10px !important;
+    margin-top: 3px !important;
+}
+
+.profile-email {
+    color: #51445F !important;
+    font-size: 11px !important;
+    margin-top: 13px !important;
+    padding-top: 10px !important;
+    border-top: 1px solid #E5DCF1 !important;
+    overflow-wrap: anywhere !important;
+}
+
+.profile-status {
+    color: #397A5B !important;
+    font-size: 10px !important;
+    font-weight: 650 !important;
+    margin-top: 9px !important;
+}
+
+.online-dot {
+    display: inline-block !important;
+    width: 7px !important;
+    height: 7px !important;
+    background: #31A36D !important;
+    border-radius: 50% !important;
+    margin-right: 6px !important;
+}
+
+/* Logout button */
+[data-testid="stSidebar"] .st-key-logout_button button {
+    width: 100% !important;
+    min-height: 43px !important;
+    background: #7047D7 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 11px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+}
+
+[data-testid="stSidebar"] .st-key-logout_button button p,
+[data-testid="stSidebar"] .st-key-logout_button button span {
+    color: #FFFFFF !important;
+}
+
+[data-testid="stSidebar"] .st-key-logout_button button:hover {
+    background: #5631B7 !important;
+}
+
+/* Sidebar divider */
+[data-testid="stSidebar"] hr {
+    border-color: #E7E0F0 !important;
+    margin: 15px 0 !important;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    .main-title {
-        font-size: 25px;
+    .repliora-name {
+        font-size: 18px !important;
     }
 
-    .metric-value {
-        font-size: 24px;
-    }
-
-    .st-key-auth-card {
-        padding: 18px;
-    }
-
-    .auth-logo {
-        font-size: 35px;
+    .profile-card {
+        padding: 12px !important;
     }
 }
 
-/* =================================
-   HAMBURGER MENU ICON
-================================= */
+/* ==========================================
+   REPLIORA - LIGHT AUTHENTICATION UI FIX
+   ========================================== */
 
-/* Hide original Streamlit icons */
-[data-testid="stSidebarCollapseButton"] svg,
-[data-testid="stSidebarCollapsedControl"] svg,
-[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
-[data-testid="stSidebarCollapsedControl"] [data-testid="stIconMaterial"] {
-    display: none !important;
+/* Login card */
+.st-key-auth-card {
+    background: #FFFFFF !important;
+    border: 1px solid #E3DCEF !important;
+    border-radius: 20px !important;
+    padding: 35px !important;
+    box-shadow: 0 8px 30px rgba(40, 25, 70, 0.07) !important;
 }
 
-/* Hide original button content */
-[data-testid="stSidebarCollapseButton"] button,
-[data-testid="stSidebarCollapsedControl"] button {
-    font-size: 0 !important;
+/* Heading text */
+.auth-welcome {
+    color: #6336C5 !important;
+    font-weight: 800 !important;
 }
 
-/* Show only hamburger icon */
-[data-testid="stSidebarCollapseButton"] button::after,
-[data-testid="stSidebarCollapsedControl"] button::after {
-    content: "☰";
-    font-family: Arial, sans-serif;
-    font-size: 24px !important;
-    color: #29243a;
-    display: inline-block;
-    line-height: 1;
+.auth-title {
+    color: #282039 !important;
+    font-weight: 800 !important;
 }
 
-/* Hover effect */
-[data-testid="stSidebarCollapseButton"] button:hover::after,
-[data-testid="stSidebarCollapsedControl"] button:hover::after {
-    color: #6842c2;
+.auth-subtitle {
+    color: #625B70 !important;
 }
+
+/* Input labels */
+.st-key-auth-card label,
+.st-key-auth-card [data-testid="stWidgetLabel"] p {
+    color: #302744 !important;
+    font-weight: 700 !important;
+}
+
+/* Input box - normal state */
+.st-key-auth-card [data-testid="stTextInput"] input {
+    background-color: #FFFFFF !important;
+    color: #282039 !important;
+    border: 1.5px solid #D6CDE5 !important;
+    border-radius: 10px !important;
+    caret-color: #6336C5 !important;
+    box-shadow: none !important;
+}
+
+/* Input box - when typing */
+.st-key-auth-card [data-testid="stTextInput"] input:focus {
+    background-color: #FFFFFF !important;
+    color: #282039 !important;
+    border: 2px solid #7047D7 !important;
+    box-shadow: 0 0 0 2px rgba(112, 71, 215, 0.10) !important;
+}
+
+/* Placeholder */
+.st-key-auth-card input::placeholder {
+    color: #817A8D !important;
+    opacity: 1 !important;
+}
+
+/* Chrome autofill - prevent dark background */
+.st-key-auth-card input:-webkit-autofill,
+.st-key-auth-card input:-webkit-autofill:hover,
+.st-key-auth-card input:-webkit-autofill:focus,
+.st-key-auth-card input:-webkit-autofill:active {
+    -webkit-text-fill-color: #282039 !important;
+    caret-color: #282039 !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Main Sign In / Create Account button */
+.st-key-auth-card [data-testid="stFormSubmitButton"] button {
+    background: #E9E1FA !important;
+    color: #43247F !important;
+    border: 1px solid #CDBCEB !important;
+    border-radius: 10px !important;
+    font-weight: 750 !important;
+    min-height: 48px !important;
+}
+
+/* Button hover */
+.st-key-auth-card [data-testid="stFormSubmitButton"] button:hover {
+    background: #DCCDF6 !important;
+    color: #32165F !important;
+    border-color: #A98BD8 !important;
+}
+
+/* Other authentication buttons */
+.st-key-auth-card [data-testid="stButton"] button {
+    background: #F3EFFA !important;
+    color: #43247F !important;
+    border: 1px solid #DDD2EF !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+}
+
+/* Hover on other buttons */
+.st-key-auth-card [data-testid="stButton"] button:hover {
+    background: #E7DDF7 !important;
+    color: #32165F !important;
+}
+
+/* Terms and links */
+.auth-terms {
+    color: #51465F !important;
+}
+
+.auth-terms a {
+    color: #5425A8 !important;
+    font-weight: 700 !important;
+}
+
+/* Sign in / sign up switch text */
+.auth-switch-text {
+    color: #302342 !important;
+    font-weight: 650 !important;
+}
+
+/* Password helper */
+.password-hint {
+    color: #625B70 !important;
+}
+
+/* Password visibility icon */
+.st-key-auth-card [data-testid="stTextInput"] button {
+    color: #43247F !important;
+}
+

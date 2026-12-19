@@ -1,113 +1,115 @@
 
 import streamlit as st
+import logging
+
+from memory.memory_service import get_memories
+
+logger = logging.getLogger(__name__)
 
 
 def show_memory_dashboard():
 
-    st.title("🧠 Hindsight Memory Dashboard")
-
+    st.title("Hindsight Memory")
     st.caption(
-        "Explore what RecallDesk AI remembers about customer interactions."
+        "Explore relevant memories retrieved from previous "
+        "customer support interactions."
     )
 
-    # Summary cards
-    col1, col2, col3 = st.columns(3)
+    customer = st.session_state.get("user", {})
+    customer_id = customer.get("customer_id")
 
-    col1.metric("Stored Memories", "128")
-    col2.metric("Retrieved Memories", "36")
-    col3.metric("Returning Customers", "24")
+    if not customer_id:
+        st.warning("Please sign in to access customer memory.")
+        return
 
-    st.markdown("---")
+    st.markdown("### Customer Memory Search")
 
-    st.subheader("🔍 Search Customer Memories")
-
-    customer_id = st.text_input(
-        "Customer ID",
-        placeholder="Enter customer ID..."
+    st.write(
+        "Search the support history associated with your account."
     )
 
-    if st.button("Retrieve Memories", use_container_width=True):
+    with st.form("memory_search_form"):
 
-        if customer_id.strip():
+        query = st.text_input(
+            "What would you like to remember?",
+            placeholder="Example: Previous login problems"
+        )
 
-            st.session_state["searched_customer"] = customer_id
+        submitted = st.form_submit_button(
+            "Search Memories",
+            type="primary",
+            use_container_width=True
+        )
 
-            st.success(
-                f"Memory search requested for {customer_id}"
-            )
+    if submitted:
 
+        if not query.strip():
+            st.warning("Enter a topic to search.")
         else:
-            st.warning("Please enter a Customer ID.")
+            try:
+                with st.spinner("Retrieving relevant memories..."):
+                    memories = get_memories(
+                        str(customer_id),
+                        query.strip()
+                    )
 
-    # Sample memory display
-    st.markdown("### 📚 Previous Customer Interactions")
+                st.session_state["memory_search_results"] = memories
 
-    memories = [
-        {
-            "customer": "CUST001",
-            "issue": "Login problem",
-            "solution": "Password reset",
-            "outcome": "Successfully resolved",
-            "date": "December 10, 2026"
-        },
-        {
-            "customer": "CUST001",
-            "issue": "OTP not received",
-            "solution": "Check registered mobile number",
-            "outcome": "Pending confirmation",
-            "date": "December 12, 2026"
-        },
-        {
-            "customer": "CUST002",
-            "issue": "Payment failure",
-            "solution": "Verify transaction status",
-            "outcome": "Successfully resolved",
-            "date": "December 14, 2026"
-        }
-    ]
-
-    selected_customer = st.session_state.get(
-        "searched_customer", "CUST001"
-    )
-
-    customer_memories = [
-        m for m in memories
-        if m["customer"].lower() == selected_customer.lower()
-    ]
-
-    if customer_memories:
-
-        for memory in customer_memories:
-
-            with st.container(border=True):
-
-                st.markdown(f"**Issue:** {memory['issue']}")
-
-                st.write("**Previous Solution:**", memory["solution"])
-
-                st.write("**Outcome:**", memory["outcome"])
-
-                st.caption(
-                    f"Customer: {memory['customer']} | {memory['date']}"
+                st.success(
+                    f"Memory search completed. "
+                    f"{len(memories)} relevant result(s) retrieved."
                 )
 
-    else:
-        st.info("No sample memories found for this customer.")
+            except Exception:
+                logger.exception("Hindsight memory retrieval failed")
+                st.error(
+                    "Unable to retrieve memories. "
+                    "Please check whether the Hindsight server is running."
+                )
 
-    st.markdown("---")
+    results = st.session_state.get("memory_search_results")
 
-    st.subheader("⚙️ How Hindsight Works")
+    if results is not None:
+
+        st.markdown("### Retrieved Memories")
+
+        if results:
+
+            for index, memory in enumerate(results, start=1):
+
+                if isinstance(memory, dict):
+                    content = (
+                        memory.get("text")
+                        or memory.get("content")
+                        or str(memory)
+                    )
+                else:
+                    content = str(memory)
+
+                with st.container(border=True):
+                    st.markdown(f"**Memory {index}**")
+                    st.write(content)
+
+        else:
+            st.info("No relevant memories were found for this search.")
+
+    st.divider()
+
+    st.markdown("### How Hindsight Works")
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown("### 📥 RETAIN")
-        st.write("Store previous customer interactions.")
+        with st.container(border=True):
+            st.markdown("#### RETAIN")
+            st.write("Save relevant customer interactions.")
 
     with col2:
-        st.markdown("### 🔎 RECALL")
-        st.write("Retrieve relevant previous memories.")
+        with st.container(border=True):
+            st.markdown("#### RECALL")
+            st.write("Retrieve relevant memories for a new issue.")
 
     with col3:
-        st.markdown("### 💡 REFLECT")
-        st.write("Generate insights from stored experiences.")
+        with st.container(border=True):
+            st.markdown("#### REFLECT")
+            st.write("Generate insights from stored experiences.")

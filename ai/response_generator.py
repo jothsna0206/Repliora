@@ -21,7 +21,7 @@ def generate_response(issue, memories=None, customer_name="Customer"):
                 {"role": "user", "content": prompt}
             ],
             temperature=0.3,
-            max_completion_tokens=250
+            max_completion_tokens=500
         )
 
         answer = response.choices[0].message.content

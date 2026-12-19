@@ -11,8 +11,11 @@ from database.customer_service import (
 )
 
 
+# ==========================================
+# PASSWORD SECURITY
+# ==========================================
+
 def hash_password(password, salt=None):
-    """Create a salted password hash."""
 
     if salt is None:
         salt = secrets.token_hex(16)
@@ -28,12 +31,18 @@ def hash_password(password, salt=None):
 
 
 def verify_password(password, salt, stored_hash):
-    """Verify a password against its stored hash."""
 
     _, entered_hash = hash_password(password, salt)
 
-    return secrets.compare_digest(entered_hash, stored_hash)
+    return secrets.compare_digest(
+        entered_hash,
+        stored_hash
+    )
 
+
+# ==========================================
+# AUTHENTICATION STATE
+# ==========================================
 
 def initialize_authentication():
 
@@ -41,36 +50,39 @@ def initialize_authentication():
         st.session_state.auth_mode = "signin"
 
 
+# ==========================================
+# SIGN IN PAGE
+# ==========================================
+
 def show_signin():
 
     st.markdown(
-        '<div class="auth-heading">Sign In</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        '<div class="auth-description">'
-        'Welcome back! Enter your account details to continue.'
-        '</div>',
+        """
+        <div class="auth-welcome">WELCOME BACK</div>
+        <h1 class="auth-title">Sign in to REPLIORA</h1>
+        <p class="auth-subtitle">
+            Your intelligent support assistant is ready to help.
+        </p>
+        """,
         unsafe_allow_html=True
     )
 
     with st.form("signin_form"):
 
         email = st.text_input(
-            "Username or E-mail",
-            placeholder="Username or E-mail"
+            "Username or Email",
+            placeholder="Enter your username or email"
         )
 
         password = st.text_input(
             "Password",
-            placeholder="Password",
+            placeholder="Enter your password",
             type="password"
         )
 
         submitted = st.form_submit_button(
-            "Sign In",
-            use_container_width=True
+            "Sign In →",
+            width="stretch"
         )
 
         if submitted:
@@ -78,14 +90,18 @@ def show_signin():
             identifier = email.strip().lower()
 
             if not identifier or not password:
-                st.error("Please enter your username/email and password.")
+
+                st.error(
+                    "Please enter your username/email and password."
+                )
 
             else:
 
                 customer = get_customer_by_email(identifier)
 
-                # Allow login using username as well as email
+                # Username login support
                 if customer is None:
+
                     customers = get_all_customers()
 
                     customer = next(
@@ -96,16 +112,24 @@ def show_signin():
                         None
                     )
 
-                    # Retrieve full customer record if found by username
                     if customer:
-                        customer = get_customer_by_email(customer["email"])
+                        customer = get_customer_by_email(
+                            customer["email"]
+                        )
 
                 if customer is None:
-                    st.error("Account not found. Please sign up first.")
 
-                elif not customer.get("password_salt") or not customer.get("password_hash"):
                     st.error(
-                        "This account has no password credentials. "
+                        "Account not found. Please create an account."
+                    )
+
+                elif (
+                    not customer.get("password_salt")
+                    or not customer.get("password_hash")
+                ):
+
+                    st.error(
+                        "Password credentials are missing. "
                         "Please create a new account."
                     )
 
@@ -114,7 +138,8 @@ def show_signin():
                     customer["password_salt"],
                     customer["password_hash"]
                 ):
-                    st.error("Incorrect password.")
+
+                    st.error("Incorrect password. Please try again.")
 
                 else:
 
@@ -131,39 +156,58 @@ def show_signin():
                     st.rerun()
 
     st.markdown(
-        '<div class="auth-footer">'
-        'By continuing, you agree to '
-        '<a href="#">Terms</a> & '
+        '<div class="auth-terms">'
+        'By continuing, you agree to our '
+        '<a href="#">Terms of Service</a> and '
         '<a href="#">Privacy Policy</a>.'
         '</div>',
         unsafe_allow_html=True
     )
 
-    st.write("")
+    st.markdown(
+        '<div class="auth-switch-text">'
+        "Don't have an account yet?"
+        "</div>",
+        unsafe_allow_html=True
+    )
 
-    left, right = st.columns([2, 1])
+    if st.button(
+        "Create a REPLIORA Account",
+        key="go_to_signup",
+        width="stretch",
+        type="secondary"
+    ):
 
-    with left:
-        if st.button("Forgot Password?", key="forgot_password"):
-            st.info("Password recovery will be added later.")
+        st.session_state.auth_mode = "signup"
+        st.rerun()
 
-    with right:
-        if st.button("Sign Up", key="go_to_signup"):
-            st.session_state.auth_mode = "signup"
-            st.rerun()
+    if st.button(
+        "Forgot Password?",
+        key="forgot_password",
+        width="stretch",
+        type="tertiary"
+    ):
 
+        st.info(
+            "Password recovery is not available yet. "
+            "Please contact your support administrator."
+        )
+
+
+# ==========================================
+# SIGN UP PAGE
+# ==========================================
 
 def show_signup():
 
     st.markdown(
-        '<div class="auth-heading">Create Account</div>',
-        unsafe_allow_html=True
-    )
-
-    st.markdown(
-        '<div class="auth-description">'
-        'Create your Repliora account to get personalized support.'
-        '</div>',
+        """
+        <div class="auth-welcome">GET STARTED</div>
+        <h1 class="auth-title">Create your account</h1>
+        <p class="auth-subtitle">
+            Join REPLIORA for smarter, personalized customer support.
+        </p>
+        """,
         unsafe_allow_html=True
     )
 
@@ -171,36 +215,36 @@ def show_signup():
 
         name = st.text_input(
             "Username",
-            placeholder="Username"
+            placeholder="Choose a username"
         )
 
         email = st.text_input(
-            "E-mail address",
-            placeholder="E-mail address"
+            "Email Address",
+            placeholder="Enter your email address"
         )
 
         password = st.text_input(
             "Password",
-            placeholder="Password",
+            placeholder="Create a password",
             type="password"
         )
 
         st.markdown(
-            '<div class="auth-helper">'
-            'At least 8 characters, with letters and numbers.'
+            '<div class="password-hint">'
+            'Use at least 8 characters, including letters and numbers.'
             '</div>',
             unsafe_allow_html=True
         )
 
         confirm_password = st.text_input(
             "Confirm Password",
-            placeholder="Confirm Password",
+            placeholder="Re-enter your password",
             type="password"
         )
 
         submitted = st.form_submit_button(
-            "Continue",
-            use_container_width=True
+            "Create Account →",
+            width="stretch"
         )
 
         if submitted:
@@ -208,13 +252,26 @@ def show_signup():
             name = name.strip()
             email = email.strip().lower()
 
-            if not all([name, email, password, confirm_password]):
-                st.error("Please fill in all fields.")
+            if not all([
+                name,
+                email,
+                password,
+                confirm_password
+            ]):
+
+                st.error("Please complete all fields.")
+
+            elif len(name) < 3:
+
+                st.error(
+                    "Username must contain at least 3 characters."
+                )
 
             elif not re.fullmatch(
                 r"[^@\s]+@[^@\s]+\.[^@\s]+",
                 email
             ):
+
                 st.error("Please enter a valid email address.")
 
             elif (
@@ -222,12 +279,14 @@ def show_signup():
                 or not re.search(r"[A-Za-z]", password)
                 or not re.search(r"\d", password)
             ):
+
                 st.error(
-                    "Password must have at least 8 characters, "
+                    "Password must contain at least 8 characters, "
                     "including letters and numbers."
                 )
 
             elif password != confirm_password:
+
                 st.error("Passwords do not match.")
 
             else:
@@ -235,6 +294,7 @@ def show_signup():
                 salt, password_hash = hash_password(password)
 
                 try:
+
                     register_customer(
                         name,
                         email,
@@ -242,56 +302,95 @@ def show_signup():
                         password_hash
                     )
 
-                    st.success("Account created successfully!")
+                    st.success(
+                        "Your account has been created successfully!"
+                    )
 
                     st.session_state.auth_mode = "signin"
                     st.rerun()
 
                 except ValueError as error:
+
                     st.error(str(error))
 
+                except Exception:
+
+                    st.exception(
+                        Exception(
+                            "Unable to create your account. "
+                            "Please try again."
+                        )
+                    )
+
     st.markdown(
-        '<div class="auth-footer">'
-        'By continuing, you agree to '
-        '<a href="#">Terms</a> & '
+        '<div class="auth-terms">'
+        'By continuing, you agree to our '
+        '<a href="#">Terms of Service</a> and '
         '<a href="#">Privacy Policy</a>.'
         '</div>',
         unsafe_allow_html=True
     )
 
-    st.write("")
+    st.markdown(
+        '<div class="auth-switch-text">'
+        'Already have an account?'
+        '</div>',
+        unsafe_allow_html=True
+    )
 
-    left, right = st.columns([2, 1])
+    if st.button(
+        "Back to Sign In",
+        key="go_to_signin",
+        width="stretch",
+        type="secondary"
+    ):
 
-    with left:
-        st.caption("Already have an account?")
+        st.session_state.auth_mode = "signin"
+        st.rerun()
 
-    with right:
-        if st.button("Sign In", key="go_to_signin"):
-            st.session_state.auth_mode = "signin"
-            st.rerun()
 
+# ==========================================
+# LOGIN PAGE LAYOUT
+# ==========================================
 
 def show_login():
 
     initialize_authentication()
 
-    # Center the original authentication card
-    left, center, right = st.columns([1, 2, 1])
+    st.markdown(
+        """
+        <div class="auth-brand">
+            <div class="auth-brand-icon">✦</div>
+            <div>
+                <div class="auth-brand-name">REPLIORA</div>
+                <div class="auth-brand-tagline">
+                    WE DON'T JUST ANSWER. WE REMEMBER.
+                </div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    left, center, right = st.columns([1, 1.5, 1])
 
     with center:
 
-        st.markdown("<br>", unsafe_allow_html=True)
-
         with st.container(key="auth-card"):
 
-            st.markdown(
-                '<div class="auth-logo">Repliora</div>',
-                unsafe_allow_html=True
-            )
-
             if st.session_state.auth_mode == "signin":
+
                 show_signin()
 
             else:
+
                 show_signup()
+
+    st.markdown(
+        """
+        <div class="auth-bottom">
+            Intelligent Customer Support · Powered by AI Memory
+        </div>
+        """,
+        unsafe_allow_html=True
+    )

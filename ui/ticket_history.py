@@ -11,173 +11,170 @@ from database.ticket_service import (
 
 def show_ticket_history():
 
-    st.title("🎫 Ticket History")
-    st.caption("Track and manage your previous support requests.")
+    st.title("Ticket History")
+    st.caption("View your support requests and track their progress.")
 
-    # Get logged-in customer
     customer = st.session_state.get("user", {})
     customer_id = customer.get("customer_id")
 
     if not customer_id:
-        st.error("Please sign in to view your ticket history.")
+        st.warning("Please sign in to view your tickets.")
         return
 
-    # Fetch tickets from SQLite database
     try:
         db_tickets = get_customer_history(customer_id)
-
-    except Exception as error:
-        st.error(f"Unable to load ticket history: {error}")
+    except Exception:
+        st.error("Unable to load your ticket history.")
         return
 
-    # Convert database records into frontend format
     tickets = []
 
     for ticket in db_tickets:
         tickets.append({
-            "Database ID": ticket["ticket_id"],
+            "id": ticket["ticket_id"],
             "Ticket ID": f"TK{ticket['ticket_id']}",
-            "Customer": customer.get("name", ""),
-            "Email": customer.get("email", ""),
             "Issue": ticket["issue"],
             "Category": ticket["category"],
             "Priority": ticket.get("priority") or "Medium",
             "Description": ticket.get("description") or "",
             "Status": ticket.get("status") or "Open",
-            "AI Response": ticket.get("ai_response") or "Not answered yet",
+            "AI Response": ticket.get("ai_response") or "No response available yet.",
             "Resolution": ticket.get("resolution") or "",
             "Created At": ticket.get("created_at", "")
         })
 
-    # Statistics
     total = len(tickets)
     open_count = sum(t["Status"] == "Open" for t in tickets)
     pending_count = sum(t["Status"] == "Pending" for t in tickets)
     resolved_count = sum(t["Status"] == "Resolved" for t in tickets)
 
-    col1, col2, col3, col4 = st.columns(4)
+    st.markdown("### Ticket Summary")
 
-    col1.metric("Total Tickets", total)
+    col1, col2, col3, col4 = st.columns(4)
+    col1.metric("Total", total)
     col2.metric("Open", open_count)
     col3.metric("Pending", pending_count)
     col4.metric("Resolved", resolved_count)
 
-    st.markdown("---")
-
-    # Search and filter
-    st.subheader("All Support Tickets")
+    st.divider()
+    st.markdown("### Your Support Requests")
 
     col1, col2 = st.columns([2, 1])
 
     with col1:
         search = st.text_input(
-            "🔍 Search tickets",
-            placeholder="Search by ticket ID or issue..."
+            "Search tickets",
+            placeholder="Search ticket ID or issue..."
         )
 
     with col2:
         status_filter = st.selectbox(
-            "Filter by Status",
+            "Filter status",
             ["All", "Open", "Pending", "Resolved"]
         )
 
-    filtered_tickets = tickets
+    filtered = tickets
 
     if search:
-        filtered_tickets = [
-            t for t in filtered_tickets
-            if search.lower() in t["Ticket ID"].lower()
-            or search.lower() in t["Issue"].lower()
+        filtered = [
+            ticket for ticket in filtered
+            if search.lower() in ticket["Ticket ID"].lower()
+            or search.lower() in ticket["Issue"].lower()
         ]
 
     if status_filter != "All":
-        filtered_tickets = [
-            t for t in filtered_tickets
-            if t["Status"] == status_filter
+        filtered = [
+            ticket for ticket in filtered
+            if ticket["Status"] == status_filter
         ]
 
-    # Display ticket table
-    if filtered_tickets:
+    if not filtered:
+        st.info("No tickets match your search.")
+        return
 
-        df = pd.DataFrame([
-            {
-                "Ticket ID": t["Ticket ID"],
-                "Issue": t["Issue"],
-                "Category": t["Category"],
-                "Priority": t["Priority"],
-                "Status": t["Status"]
-            }
-            for t in filtered_tickets
-        ])
+    df = pd.DataFrame([
+        {
+            "Ticket ID": t["Ticket ID"],
+            "Issue": t["Issue"],
+            "Category": t["Category"],
+            "Priority": t["Priority"],
+            "Status": t["Status"]
+        }
+        for t in filtered
+    ])
 
-        st.dataframe(
-            df,
-            use_container_width=True,
-            hide_index=True
-        )
+    st.dataframe(df, use_container_width=True, hide_index=True)
 
-        st.markdown("### Ticket Details")
+    st.markdown("### Ticket Details")
 
-        for ticket in filtered_tickets:
+    for ticket in filtered:
 
-            with st.expander(
-                f'{ticket["Ticket ID"]} - {ticket["Issue"]}'
-            ):
+        with st.expander(
+            f"{ticket['Ticket ID']} · {ticket['Issue']}"
+        ):
 
-                st.write("**Customer:**", ticket["Customer"])
-                st.write("**Email:**", ticket["Email"])
+            col1, col2 = st.columns(2)
+
+            with col1:
                 st.write("**Category:**", ticket["Category"])
                 st.write("**Priority:**", ticket["Priority"])
-                st.write("**Description:**", ticket["Description"])
-                st.write("**Created At:**", ticket["Created At"])
 
-                st.markdown("#### AI Response")
-                st.info(ticket["AI Response"])
+            with col2:
+                st.write("**Status:**", ticket["Status"])
+                st.write("**Created:**", ticket["Created At"])
 
-                st.markdown("#### Update Ticket")
+            st.markdown("**Description**")
+            st.write(ticket["Description"])
 
-                with st.form(f"update_ticket_{ticket['Database ID']}"):
+            st.markdown("**AI Support Response**")
+            st.info(ticket["AI Response"])
 
-                    new_status = st.selectbox(
-                        "Ticket Status",
-                        ["Open", "Pending", "Resolved"],
-                        index=["Open", "Pending", "Resolved"].index(
-                            ticket["Status"]
+            with st.form(f"update_ticket_{ticket['id']}"):
+
+                st.markdown("**Update ticket**")
+
+                status_options = ["Open", "Pending", "Resolved"]
+                current_status = (
+                    ticket["Status"]
+                    if ticket["Status"] in status_options
+                    else "Open"
+                )
+
+                new_status = st.selectbox(
+                    "Ticket Status",
+                    status_options,
+                    index=status_options.index(current_status)
+                )
+
+                new_resolution = st.text_area(
+                    "Resolution Details",
+                    value=ticket["Resolution"],
+                    placeholder="Enter resolution details..."
+                )
+
+                save = st.form_submit_button(
+                    "Save Changes",
+                    type="primary",
+                    use_container_width=True
+                )
+
+                if save:
+                    try:
+                        status_updated = update_ticket_status(
+                            ticket["id"],
+                            new_status
                         )
-                    )
 
-                    new_resolution = st.text_area(
-                        "Resolution Details",
-                        value=ticket["Resolution"],
-                        placeholder="Enter how the issue was resolved..."
-                    )
+                        resolution_updated = update_ticket_resolution(
+                            ticket["id"],
+                            new_resolution.strip()
+                        )
 
-                    update_button = st.form_submit_button(
-                        "Save Changes",
-                        use_container_width=True
-                    )
+                        if status_updated and resolution_updated:
+                            st.success("Ticket updated successfully.")
+                            st.rerun()
+                        else:
+                            st.error("Unable to update this ticket.")
 
-                    if update_button:
-
-                        try:
-                            status_updated = update_ticket_status(
-                                ticket["Database ID"],
-                                new_status
-                            )
-
-                            resolution_updated = update_ticket_resolution(
-                                ticket["Database ID"],
-                                new_resolution.strip()
-                            )
-
-                            if status_updated and resolution_updated:
-                                st.success("Ticket updated successfully!")
-                                st.rerun()
-                            else:
-                                st.error("Unable to update ticket.")
-
-                        except Exception as error:
-                            st.error(f"Update failed: {error}")
-
-    else:
-        st.info("No tickets found.")
+                    except Exception:
+                        st.error("An error occurred while updating the ticket.")

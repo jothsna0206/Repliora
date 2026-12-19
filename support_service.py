@@ -1,28 +1,34 @@
-
+import traceback
 from ai.response_generator import generate_response
-
 from memory.memory_service import (
     get_memories,
-    save_memory
+    save_memory,
+    create_customer_bank
 )
 
 
-def handle_customer_issue(
-    customer_id,
-    customer_name,
-    issue,
-    ticket_id=None
-):
+def handle_customer_issue(customer_id, customer_name, issue, ticket_id=None):
+
+    customer_id = str(customer_id)
+
     try:
-        # STEP 1: Retrieve previous customer memories
         print("Retrieving customer history...")
 
-        memories = get_memories(
-            customer_id,
-            issue
-        )
+        try:
+            memories = get_memories(customer_id, issue)
 
-        # STEP 2: Convert recalled memory objects into text
+        except Exception as error:
+            # Create the customer's Hindsight bank if it does not exist.
+            if "Bank" in str(error) and "not found" in str(error):
+                print(f"Creating memory bank for customer-{customer_id}...")
+
+                create_customer_bank(customer_id, customer_name)
+
+                # Retry memory retrieval after creating the bank.
+                memories = get_memories(customer_id, issue)
+            else:
+                raise
+
         memory_text = []
 
         for item in memories:
@@ -32,8 +38,6 @@ def handle_customer_issue(
                 memory_text.append(str(item))
 
         print("Memories retrieved:", len(memory_text))
-
-        # STEP 3: Generate an AI response using memories
         print("Generating personalized response...")
 
         answer = generate_response(
@@ -42,14 +46,11 @@ def handle_customer_issue(
             customer_name=customer_name
         )
 
-        # STEP 4: Save the new interaction
         conversation = f"""
-        Customer: {customer_name}
-        Issue: {issue}
-
-        Support Response:
-        {answer}
-        """
+Customer: {customer_name}
+Issue: {issue}
+Support Response: {answer}
+"""
 
         print("Saving new interaction...")
 
@@ -59,13 +60,12 @@ def handle_customer_issue(
             ticket_id=ticket_id
         )
 
-        # STEP 5: Return the response
         return answer
 
     except Exception as error:
-        print("Support service error:", error)
+        print("\n========== REPLIORA ERROR ==========")
+        print("Error:", repr(error))
+        traceback.print_exc()
+        print("====================================\n")
 
-        return (
-            "Sorry, our support service is temporarily "
-            "unavailable. Please try again."
-        )
+    return "Sorry, our support service is temporarily unavailable. Please try again."
